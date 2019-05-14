@@ -11,6 +11,6 @@ I have a Xiaomi Roborock S50 cleaning my big single storey house. My objective i
 
 I've tried to launch a simple cleaning and let Rocky (yes my vacuum is called Rocky) clean the whole house, but it's not efficient and regularly the vacuum is trapped somewhere. So I need to put some automation to make it work as the family expect.
 
-# Hardware & Entities
+# Hardware, integrations and entities
 
 # Automation
