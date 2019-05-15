@@ -11,7 +11,7 @@ I have a Xiaomi Roborock S50 cleaning my big single storey house. My objective i
 
 I've tried to launch a simple cleaning and let _Rocky _(yes my vacuum is called _Rocky_) clean the whole house, but it's not efficient and regularly the vacuum is trapped somewhere. So I need to put some automation to make it work as the family expect.
 
-The way I've designed it:
+**The way I've designed it**:
 * Clean the house every workday starting at 10h00. I currently don't use presence detection to trigger the automation.
 * No automatic cleaning during holidays
 * Define mandatory zones (done everyday) and optional zones to be cleaned on demand
@@ -20,16 +20,19 @@ The way I've designed it:
 * Need notification at the end of the routine for monitoring and to remind me to clean the dust bin.
 
 # Hardware, integrations and entities
-Xiaomi Roborock S50
-Barrier
-Xiaomi Aqara door sensor
+## Hardware
+* Xiaomi Roborock S50
+* Barrier
+* Xiaomi Aqara door sensor
 
-workday
-variable
-telegram
-xiaomi
-input_boolean
-and lot of scripts.
+## Integrations
+* workday
+* variable
+* telegram
+* xiaomi
+* input_boolean
+* input_select
+* and lot of scripts.
 
 # Automation
 
