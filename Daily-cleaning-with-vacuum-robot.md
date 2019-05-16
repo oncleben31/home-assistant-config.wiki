@@ -21,9 +21,13 @@ I've tried to launch a simple cleaning and let _Rocky _(yes my vacuum is called 
 
 # Hardware, integrations and entities
 ## Hardware
-* Xiaomi Roborock S50
-* Barrier
-* Xiaomi Aqara door sensor
+My vacuum robot is a Xiaomi Roborock S50 with latest firmware and registered in the Xiaomi Home app on the European server. So all is standard here. I had to hack the robot due to the patterns of the living room carpet (see below)
+
+![carpet with black patterns](https://res.ikeaddict.com/products/4/40227902/0146815_PE305810_S3-250x250.jpg)
+
+The vacuum try to avoid the black zone considering them as void. No way to deactivate the cliff sensors in the software. I've seen 3D printable cover for the previous version of Xiaomi vacuum and the final solution is a white paper tape on the sensor.
+
+The consequences are I can't use the cliff sensor to avoid my vacuum falling in the underground access stairs when someone let the door open. I will in a near future add a vacuum barrier or/and Xiaomi zigbee door sensor to secure  _Rocky_.
 
 ## Integrations
 * workday
