@@ -42,3 +42,4 @@ The consequences are I can't use the cliff sensor to avoid my vacuum falling in 
 
 # Bonus, Tips & Tricks
 IFTTT
+mirors
