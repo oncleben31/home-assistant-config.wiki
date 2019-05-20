@@ -33,7 +33,7 @@ The consequences are I can't use the cliff sensor to avoid my vacuum falling in 
 * The [Xiaomi Vacuum](https://www.home-assistant.io/components/vacuum.xiaomi_miio/) platform is used to manage the vacuum.
 * The [workday binary sensor](https://www.home-assistant.io/components/workday/)  platform is used to decide if it's a working day or a day off.
 * The [Telegram](https://www.home-assistant.io/components/telegram/) integration is used to send report at the end of the daily cleaning and send a reminder to clean the dust bin in the evening.
-* Some [input_boolean](https://www.home-assistant.io/components/input_boolean/) entities are used for every zones managed by _Rocky_. The optional zone can be set by switching on the toggle.
+* Some [input_boolean](https://www.home-assistant.io/components/input_boolean/) entities are used for every zones managed by _Rocky_. The optional zones can be set by switching on the related toggle in my Lovelace GUI.
 * One [input_select](https://www.home-assistant.io/components/input_select/) entity is used to set a `holidays mode` for the house. If activated, the vacuum won't start automatically at 10:00.
 * I use the [Variable custom integration](https://github.com/rogro82/hass-variables) to count zone, surface and duration of the daily cleaning. Used in the repport send by Telegram.
 * A lot of scripts.
