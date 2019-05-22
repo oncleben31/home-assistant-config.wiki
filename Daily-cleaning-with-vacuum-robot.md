@@ -39,6 +39,14 @@ The consequences are I can't use the cliff sensor to avoid my vacuum falling in 
 * A lot of scripts.
 
 # Automation
+## Launching and stopping the daily cleaning sequence 
+I can launch manually the daily cleaning sequence with the script `vacuum_workday_sequence` but as it is a routine, I've an automation to launch the sequence every workday (it's mean `binary_sensor.workday_sensor` is `on`) at 10:00.
+
+Currently I don't use presence detection as I didn't invest sufficient time to have a reliable system to be sure people are home or not.
+
+I use IFTTT to let familly member to launch, stop or resume the daily cleaning if needed. [TO BE DEVELOPPED]
+
+## Choosing zones to be cleaned 
 
 # Bonus, Tips & Tricks
 IFTTT
