@@ -51,3 +51,8 @@ I use IFTTT to let familly member to launch, stop or resume the daily cleaning i
 # Bonus, Tips & Tricks
 IFTTT
 Classical errors: string / coordinate order. Vacuum stuck behind a door. Logbook.
+How to find coordinates.
+
+# To do
+ * Manage when vacuum return to base when battery is too low
+ * test way to increase state update rate
