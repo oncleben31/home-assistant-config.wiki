@@ -56,3 +56,4 @@ How to find coordinates.
 # To do
  * Manage when vacuum return to base when battery is too low
  * test way to increase state update rate
+ * Improve UI
