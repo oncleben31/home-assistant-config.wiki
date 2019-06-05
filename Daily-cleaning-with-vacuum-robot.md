@@ -50,7 +50,11 @@ I use IFTTT to let familly member to launch, stop or resume the daily cleaning i
 
 # Bonus, Tips & Tricks
 IFTTT
+
+Notifications
+
 Classical errors: string / coordinate order. Vacuum stuck behind a door. Logbook.
+
 How to find coordinates.
 
 # To do
