@@ -48,10 +48,13 @@ I use IFTTT to let familly member to launch, stop or resume the daily cleaning i
 
 ## Choosing zones to be cleaned 
 
+## Reporting
+
+## Error notification
+
 # Bonus, Tips & Tricks
 IFTTT
 
-Notifications
 
 Classical errors: string / coordinate order. Vacuum stuck behind a door. Logbook.
 
