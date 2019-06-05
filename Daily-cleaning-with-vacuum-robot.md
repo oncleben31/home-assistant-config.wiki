@@ -36,7 +36,10 @@ The consequences are I can't use the cliff sensor to avoid my vacuum falling in 
 * Some [input_boolean](https://www.home-assistant.io/components/input_boolean/) entities are used for every zones managed by _Rocky_ (configured in `vacuum_can_clean_*.yaml` in [input_booleans folder](https://github.com/oncleben31/home-assistant-config/tree/master/config/entities/input_booleans)). The optional zones can be set by switching on the related toggle in my Lovelace GUI.
 * One [input_select](https://www.home-assistant.io/components/input_select/) entity is used to set a `holidays mode` for the house (configured in [house_mode.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/entities/input_selects/house_mode.yaml). If activated, the vacuum won't start automatically at 10:00.
 * I use the [Variable custom integration](https://github.com/rogro82/hass-variables) to count zone, surface and duration of the daily cleaning. Used in the repport send by Telegram.
-* A lot of scripts.
+* A lot of scripts:
+  * scripts for piloting the daily routines
+  * scripts for launching each zone cleaning
+  * script for constructing the map 
 
 # Automation
 ## Launching and stopping the daily cleaning sequence 
