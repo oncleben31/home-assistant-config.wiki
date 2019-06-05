@@ -43,7 +43,7 @@ The consequences are I can't use the cliff sensor to avoid my vacuum falling in 
 
 # Automation
 ## Launching and stopping the daily cleaning sequence 
-I can launch manually the daily cleaning sequence with the script `vacuum_workday_sequence` but as it is a routine, I've an automation to launch the sequence every workday (it's mean `binary_sensor.workday_sensor` is `on`) at 10:00.
+I can launch manually the daily cleaning sequence with the script `vacuum_workday_sequence` but as it is a routine, I've an automation ([launch_vacuum_each_workday.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/automations/routines/launch_vacuum_each_workday.yaml)) to launch the sequence every workday (it's mean `binary_sensor.workday_sensor` is `on`) at 10:00.
 
 Currently I don't use presence detection as I didn't invest sufficient time to have a reliable system to be sure people are home or not.
 
