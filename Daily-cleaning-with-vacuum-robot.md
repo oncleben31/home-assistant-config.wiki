@@ -30,11 +30,11 @@ The vacuum try to avoid the black zone considering them as void. No way to deact
 The consequences are I can't use the cliff sensor to avoid my vacuum falling in the underground access stairs when someone let the door open. I will in a near future add a vacuum barrier or/and Xiaomi zigbee door sensor to secure _Rocky_.
 
 ## Integrations, platforms, entities and configurations
-* The [Xiaomi Vacuum](https://www.home-assistant.io/components/vacuum.xiaomi_miio/) platform is used to manage the vacuum.
-* The [workday binary sensor](https://www.home-assistant.io/components/workday/)  platform is used to decide if it's a working day or a day off.
-* The [Telegram](https://www.home-assistant.io/components/telegram/) integration is used to send report at the end of the daily cleaning and send a reminder to clean the dust bin in the evening.
-* Some [input_boolean](https://www.home-assistant.io/components/input_boolean/) entities are used for every zones managed by _Rocky_. The optional zones can be set by switching on the related toggle in my Lovelace GUI.
-* One [input_select](https://www.home-assistant.io/components/input_select/) entity is used to set a `holidays mode` for the house. If activated, the vacuum won't start automatically at 10:00.
+* The [Xiaomi Vacuum](https://www.home-assistant.io/components/vacuum.xiaomi_miio/) platform is used to manage the vacuum (configured in [vacuum.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/integrations/vacuum.yaml)).
+* The [workday binary sensor](https://www.home-assistant.io/components/workday/)  platform is used to decide if it's a working day or a day off (configured in [workday.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/entities/binary_sensors/workday.yaml)).
+* The [Telegram](https://www.home-assistant.io/components/telegram/) integration is used to send report at the end of the daily cleaning and send a reminder to clean the dust bin in the evening (configured in [integrations/telegram.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/integrations/telegram_bot.yaml) and [entities/notify/telegram.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/entities/notify/telegram.yaml)).
+* Some [input_boolean](https://www.home-assistant.io/components/input_boolean/) entities are used for every zones managed by _Rocky_ (configured in `vacuum_can_clean_*.yaml` in [input_booleans folder](https://github.com/oncleben31/home-assistant-config/tree/master/config/entities/input_booleans)). The optional zones can be set by switching on the related toggle in my Lovelace GUI.
+* One [input_select](https://www.home-assistant.io/components/input_select/) entity is used to set a `holidays mode` for the house (configured in [house_mode.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/entities/input_selects/house_mode.yaml). If activated, the vacuum won't start automatically at 10:00.
 * I use the [Variable custom integration](https://github.com/rogro82/hass-variables) to count zone, surface and duration of the daily cleaning. Used in the repport send by Telegram.
 * A lot of scripts.
 
