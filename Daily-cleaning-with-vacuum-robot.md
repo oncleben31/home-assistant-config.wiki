@@ -47,6 +47,20 @@ I can launch manually the daily cleaning sequence with the script `vacuum_workda
 
 Currently I don't use presence detection as I didn't invest sufficient time to have a reliable system to be sure people are home or not.
 
+The automation calls a master script ([vacuum_workday_sequence.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/scritps/routines/vacuum_workday_sequence.yaml)) which schedules all the tasks.
+To avoid repeating too much code I have a bloc with the following template for each zone to be cleaned:
+
+```yaml
+- service: script.launch_daily_vacuum_in_room
+    data_template:
+      room_script: script.launch_vacuum_in_kitchen
+      room_bool: input_boolean.vacuum_can_clean_the_kitchen
+      room_name: "kitchen"
+      repetition: 2
+  - wait_template: "{{ is_state('script.launch_daily_vacuum_in_room', 'off') }}"
+```
+As you can see I use parameters to set the script to be used with the cleaning instructions, the boolean to check if the zone have to be clean today, and the name of the zone (the name is used in logbook dedicated entries).
+
 I use IFTTT to let familly member to launch, stop or resume the daily cleaning if needed. [TO BE DEVELOPPED]
 
 ## Choosing zones to be cleaned 
