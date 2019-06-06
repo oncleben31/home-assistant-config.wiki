@@ -37,13 +37,13 @@ The consequences are I can't use the cliff sensor to avoid my vacuum falling in 
 * One [input_select](https://www.home-assistant.io/components/input_select/) entity is used to set a `holidays mode` for the house (configured in [house_mode.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/entities/input_selects/house_mode.yaml). If activated, the vacuum won't start automatically at 10:00.
 * I use the [Variable custom integration](https://github.com/rogro82/hass-variables) to count zone, surface and duration of the daily cleaning. Used in the repport send by Telegram.
 * A lot of scripts:
-  * scripts for piloting the daily routines
-  * scripts for launching each zone cleaning
-  * script for constructing the map 
+  * scripts for [piloting the daily routines](https://github.com/oncleben31/home-assistant-config/tree/master/config/scritps/routines)
+  * scripts for launching each zone cleaning (`launch_vacuum_*.yaml` in [`house`](https://github.com/oncleben31/home-assistant-config/tree/master/config/scritps/house) and [`areas`](https://github.com/oncleben31/home-assistant-config/tree/master/config/scritps/areas) folders)
+  * script for [constructing the map](https://github.com/oncleben31/home-assistant-config/blob/master/config/scritps/house/vacuum_map_construct.yaml)
 
 # Automation
 ## Launching and stopping the daily cleaning sequence 
-I can launch manually the daily cleaning sequence with the script `vacuum_workday_sequence` but as it is a routine, I've an automation ([launch_vacuum_each_workday.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/automations/routines/launch_vacuum_each_workday.yaml)) to launch the sequence every workday (it's mean `binary_sensor.workday_sensor` is `on`) at 10:00.
+I can launch manually the daily cleaning sequence with the script `vacuum_workday_sequence` but as it is a routine, I've an automation ([launch_vacuum_each_workday.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/automations/routines/launch_vacuum_each_workday.yaml)) to launch the sequence every workday (it's mean `binary_sensor.workday_sensor` is `on`) at 10:00 if the house in not in 'holidays' mode.
 
 Currently I don't use presence detection as I didn't invest sufficient time to have a reliable system to be sure people are home or not.
 
