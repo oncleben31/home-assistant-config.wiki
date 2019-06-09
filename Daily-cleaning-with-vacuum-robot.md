@@ -34,8 +34,8 @@ The consequences are I can't use the cliff sensor to avoid my vacuum falling in 
 * The [workday binary sensor](https://www.home-assistant.io/components/workday/)  platform is used to decide if it's a working day or a day off (configured in [workday.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/entities/binary_sensors/workday.yaml)).
 * The [Telegram](https://www.home-assistant.io/components/telegram/) integration is used to send report at the end of the daily cleaning and send a reminder to clean the dust bin in the evening (configured in [integrations/telegram.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/integrations/telegram_bot.yaml) and [entities/notify/telegram.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/entities/notify/telegram.yaml)).
 * Some [input_boolean](https://www.home-assistant.io/components/input_boolean/) entities are used for every zones managed by _Rocky_ (configured in `vacuum_can_clean_*.yaml` in [input_booleans folder](https://github.com/oncleben31/home-assistant-config/tree/master/config/entities/input_booleans)). The optional zones can be set by switching on the related toggle in my Lovelace GUI.
-* One [input_select](https://www.home-assistant.io/components/input_select/) entity is used to set a `holidays mode` for the house (configured in [house_mode.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/entities/input_selects/house_mode.yaml). If activated, the vacuum won't start automatically at 10:00.
-* I use the [Variable custom integration](https://github.com/rogro82/hass-variables) to count zone, surface and duration of the daily cleaning. Used in the repport send by Telegram.
+* One [input_select](https://www.home-assistant.io/components/input_select/) entity is used to set a `holidays mode` for the house (configured in [house_mode.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/entities/input_selects/house_mode.yaml)). If activated, the vacuum won't start automatically at 10:00.
+* I use the [Variable custom integration](https://github.com/rogro82/hass-variables) to count zone, surface and duration of the daily cleaning (configured in [`variable.yaml`](https://github.com/oncleben31/home-assistant-config/blob/master/config/integrations/variable.yaml) and the files `nb_cleaning_*` in folder [`entities/variables`](https://github.com/oncleben31/home-assistant-config/tree/master/config/entities/variables)). Used in the repport send by Telegram.
 * A lot of scripts:
   * scripts for [piloting the daily routines](https://github.com/oncleben31/home-assistant-config/tree/master/config/scritps/routines)
   * scripts for launching each zone cleaning (`launch_vacuum_*.yaml` in [`house`](https://github.com/oncleben31/home-assistant-config/tree/master/config/scritps/house) and [`areas`](https://github.com/oncleben31/home-assistant-config/tree/master/config/scritps/areas) folders)
@@ -51,7 +51,7 @@ The automation calls a master script ([vacuum_workday_sequence.yaml](https://git
 To avoid repeating too much code I have a bloc with the following template for each zone to be cleaned:
 
 ```yaml
-- service: script.launch_daily_vacuum_in_room
+  - service: script.launch_daily_vacuum_in_room
     data_template:
       room_script: script.launch_vacuum_in_kitchen
       room_bool: input_boolean.vacuum_can_clean_the_kitchen
@@ -60,6 +60,62 @@ To avoid repeating too much code I have a bloc with the following template for e
   - wait_template: "{{ is_state('script.launch_daily_vacuum_in_room', 'off') }}"
 ```
 As you can see I use parameters to set the script to be used with the cleaning instructions, the boolean to check if the zone have to be clean today, and the name of the zone (the name is used in logbook dedicated entries).
+
+```yaml
+alias: Lance le nettoyage quotidient dans une pièce
+sequence:
+  # Test if boolean is 'on' (not yet done today)
+  - condition: template
+    value_template: "{{ is_state(room_bool, 'on') }}"
+  # Launch the cleaning
+  - service: script.turn_on
+    data_template:
+      entity_id: "{{ room_script }}"
+      variables:
+        repetition: "{{ repetition }}"
+  # Wait at least 30 seconds before testing if finished
+  - delay: "00:00:30"
+  # Test if finished
+  - wait_template: "{{ is_state('vacuum.rocky', 'docked') }}"
+  # Change the value of the boolean to make it done
+  - service: input_boolean.turn_off
+    data_template:
+      entity_id: "{{ room_bool }}"
+  - service: logbook.log
+    data_template:
+      name: Rocky
+      message: has just finished cleaning the {{ room_name }}
+      entity_id: vacuum.rocky
+      domain: vacuum
+```
+
+
+```yaml
+alias: Lance Rocky dans le salon en évitant les obstacles
+sequence:
+  - service: vacuum.set_fan_speed
+    data:
+      entity_id: vacuum.rocky
+      fan_speed: balanced
+  - service: vacuum.xiaomi_clean_zone
+    data_template:
+      entity_id: vacuum.rocky
+      repeats: "{{ repetition | default(1) }}"
+      zone:
+        # Avoid zone with lot of stuff, curtains, chairs and small carpets
+        - [25600, 25600, 30000, 29300]
+        - [25500, 29300, 27800, 32600]
+  - service: logbook.log
+    data_template:
+      name: Rocky
+      message: starts cleaning the living room (safe mode)
+      entity_id: vacuum.rocky
+      domain: vacuum
+
+  - service: input_boolean.turn_on
+    data:
+      entity_id: input_boolean.vacuum_need_to_be_emptied
+```
 
 I use IFTTT to let familly member to launch, stop or resume the daily cleaning if needed. [TO BE DEVELOPPED]
 
