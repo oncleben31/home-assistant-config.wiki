@@ -13,8 +13,8 @@ I've tried to launch a simple cleaning and let _Rocky_ (yes my vacuum is called 
 
 **The way I've designed it**:
 * Clean the house every workday starting at 10h00. I currently don't use presence detection to trigger the automation.
-* No automatic cleaning during holidays
-* Define mandatory zones (done everyday) and optional zones to be cleaned on demand
+* No automatic cleaning during holidays or week-ends.
+* Define mandatory zones (done everyday) and optional zones to be cleaned on demand.
 * Mandatory zones should be safe for _Rocky_ if we forget to check for potential obstacles before leaving the house.
 * If daily cleaning is interrupted by users, it should be resumed avoiding zones already cleaned.
 * Need notification at the end of the routine for monitoring and to remind me to clean the dust bin.
@@ -25,9 +25,9 @@ My vacuum robot is a Xiaomi Roborock S50 with latest firmware and registered in 
 
 ![carpet with black patterns](https://res.ikeaddict.com/products/4/40227902/0146815_PE305810_S3-250x250.jpg)
 
-The vacuum try to avoid the black zone considering them as void. No way to deactivate the cliff sensors in the software. I've seen 3D printable cover for the previous version of Xiaomi vacuum and the final solution is a white paper taped on the sensor.
+The vacuum try to avoid the black zone considering them as void. No way to deactivate the cliff sensors in the software. I've seen 3D printable covers for the previous version of Xiaomi vacuum and the final solution is a white paper taped on the sensor.
 
-The consequences are I can't use the cliff sensor to avoid my vacuum falling in the underground access stairs when someone let the door open. I will in a near future add a vacuum barrier or/and Xiaomi zigbee door sensor to secure _Rocky_.
+In consequence, I can't use the cliff sensors to avoid my vacuum falling in the underground access stairs when someone left the door open. I will in a near future add a vacuum barrier or/and Xiaomi zigbee door sensor to secure _Rocky_.
 
 ## Integrations, platforms, entities and configurations
 * The [Xiaomi Vacuum](https://www.home-assistant.io/components/vacuum.xiaomi_miio/) platform is used to manage the vacuum (configured in [vacuum.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/integrations/vacuum.yaml)).
@@ -43,9 +43,11 @@ The consequences are I can't use the cliff sensor to avoid my vacuum falling in 
 
 # Automation
 ## Launching and stopping the daily cleaning sequence 
-I can launch manually the daily cleaning sequence with the script `vacuum_workday_sequence` but as it is a routine, I've an automation ([launch_vacuum_each_workday.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/automations/routines/launch_vacuum_each_workday.yaml)) to launch the sequence every workday (it's mean `binary_sensor.workday_sensor` is `on`) at 10:00 if the house in not in 'holidays' mode.
+I can launch manually the daily cleaning sequence with the script `vacuum_workday_sequence` but as it is a routine, I've an automation ([launch_vacuum_each_workday.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/automations/routines/launch_vacuum_each_workday.yaml)) to launch the sequence every workday (it's mean `binary_sensor.workday_sensor` is `on`) at 10:00 if the house in not in `holidays` mode.
 
 Currently I don't use presence detection as I didn't invest sufficient time to have a reliable system to be sure people are home or not.
+
+### The master script
 
 The automation calls a master script ([vacuum_workday_sequence.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/scritps/routines/vacuum_workday_sequence.yaml)) which schedules all the tasks.
 To avoid repeating too much code I have a bloc with the following template for each zone to be cleaned:
@@ -59,7 +61,9 @@ To avoid repeating too much code I have a bloc with the following template for e
       repetition: 2
   - wait_template: "{{ is_state('script.launch_daily_vacuum_in_room', 'off') }}"
 ```
-As you can see I use parameters to set the script to be used with the cleaning instructions, the boolean to check if the zone have to be clean today, and the name of the zone (the name is used in logbook dedicated entries).
+As you can see I use the script `launch_daily_vacuum_in_room` to package all the actions to be done each time the vacuum starts a zone cleaning. It takes parameters to select the script to be used with the cleaning instructions, the boolean to check if the zone have to be clean today, and the name of the zone (the name is used in logbook dedicated entries). This script is shown below.
+
+### The daily cleaning script for one zone
 
 ```yaml
 alias: Lance le nettoyage quotidient dans une pièce
@@ -89,6 +93,11 @@ sequence:
       domain: vacuum
 ```
 
+The script `launch_daily_vacuum_in_room` starts by testing if the boolean corresponding to the zone is `on`, then call the script with the cleaning instructions (see example below) and wait for _Rocky_ to return to the dock. When docked, the cleaning is completed so the boolean is set to `off` and an entry is added in the logbook.
+
+### Example of cleaning instruction script for a zone
+
+This script is called by the routine but can be called directly in your Home Assistant UI or with a vocal command (I use IFTTT thru a Google Home). The script set the fan speed, define the zone coordinates, add an entry in the logbook and set the input_boolean used to remind to empty the dust bin in the evening.
 
 ```yaml
 alias: Lance Rocky dans le salon en évitant les obstacles
@@ -117,7 +126,6 @@ sequence:
       entity_id: input_boolean.vacuum_need_to_be_emptied
 ```
 
-I use IFTTT to let familly member to launch, stop or resume the daily cleaning if needed. [TO BE DEVELOPPED]
 
 ## Choosing zones to be cleaned 
 
@@ -126,7 +134,9 @@ I use IFTTT to let familly member to launch, stop or resume the daily cleaning i
 ## Error notification
 
 # Bonus, Tips & Tricks
-IFTTT
+ I use IFTTT to let familly member to launch, stop or resume the daily cleaning if needed. [TO BE DEVELOPPED]
+
+
 
 
 Classical errors: string / coordinate order. Vacuum stuck behind a door. Logbook.
