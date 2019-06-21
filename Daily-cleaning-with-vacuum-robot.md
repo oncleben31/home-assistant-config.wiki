@@ -136,6 +136,7 @@ sequence:
 # Bonus, Tips & Tricks
  I use IFTTT to let familly member to launch, stop or resume the daily cleaning if needed. [TO BE DEVELOPPED]
 
+ Tips for zone when room doors can be closed.
 
 
 
