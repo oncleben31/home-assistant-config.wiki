@@ -133,6 +133,10 @@ sequence:
 
 ## Error notification
 
+To be honest I'm not yet satisfied with the error monitoring and reporting. The Xiaomi phone application is spamming me too much for each standard completion of zone. So I remove the notification. I've implemented automation for error monitoring by Home Assistant but it seems some error status are not visible thru the standard Xiaomi RoboRock API. So sometimes I find my vacuum stuck some where at the end of the day without any alert. This topic need to be  improved in the future.
+
+Current implementation used the automation in [`vacuum_notify_error.yaml`](https://github.com/oncleben31/home-assistant-config/blob/master/config/automations/house/vacuum_notify_error.yaml)
+
 # Bonus, Tips & Tricks
  I use IFTTT to let familly member to launch, stop or resume the daily cleaning if needed. [TO BE DEVELOPPED]
 
