@@ -1,4 +1,5 @@
 # Context and objectives
+
 I have a Xiaomi Roborock S50 cleaning my big single storey house. My objective is to let the vacuum clean the maximum of rooms when we are not at home. But it's not so easy due to the configuration of the house and existing obstacles:
 
 * Curtains (on the floor)
@@ -41,9 +42,9 @@ In consequence, I can't use the cliff sensors to avoid my vacuum falling in the 
 * One [input_select](https://www.home-assistant.io/components/input_select/) entity is used to set a `holidays mode` for the house (configured in [house_mode.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/entities/input_selects/house_mode.yaml)). If activated, the vacuum won't start automatically at 10:00.
 * I use the [Variable custom integration](https://github.com/rogro82/hass-variables) to count zone, surface and duration of the daily cleaning (configured in [`variable.yaml`](https://github.com/oncleben31/home-assistant-config/blob/master/config/integrations/variable.yaml) and the files `nb_cleaning_*` in folder [`entities/variables`](https://github.com/oncleben31/home-assistant-config/tree/master/config/entities/variables)). Used in the repport send by Telegram.
 * A lot of scripts:
-  * scripts for [piloting the daily routines](https://github.com/oncleben31/home-assistant-config/tree/master/config/scritps/routines)
-  * scripts for launching each zone cleaning (`launch_vacuum_*.yaml` in [`house`](https://github.com/oncleben31/home-assistant-config/tree/master/config/scritps/house) and [`areas`](https://github.com/oncleben31/home-assistant-config/tree/master/config/scritps/areas) folders)
-  * script for [constructing the map](https://github.com/oncleben31/home-assistant-config/blob/master/config/scritps/house/vacuum_map_construct.yaml)
+  * scripts for [piloting the daily routines](https://github.com/oncleben31/home-assistant-config/tree/master/config/scripts/routines)
+  * scripts for launching each zone cleaning (`launch_vacuum_*.yaml` in [`house`](https://github.com/oncleben31/home-assistant-config/tree/master/config/scripts/house) and [`areas`](https://github.com/oncleben31/home-assistant-config/tree/master/config/scripts/areas) folders)
+  * script for [constructing the map](https://github.com/oncleben31/home-assistant-config/blob/master/config/scripts/house/vacuum_map_construct.yaml)
 
 # Automation
 
@@ -55,7 +56,7 @@ Currently I don't use presence detection as I didn't invest sufficient time to h
 
 ### The master script
 
-The automation calls a master script ([vacuum_workday_sequence.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/scritps/routines/vacuum_workday_sequence.yaml)) which schedules all the tasks.
+The automation calls a master script ([vacuum_workday_sequence.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/scripts/routines/vacuum_workday_sequence.yaml)) which schedules all the tasks.
 To avoid repeating too much code I have a bloc with the following template for each zone to be cleaned:
 
 ```yaml
@@ -134,6 +135,12 @@ sequence:
 ```
 
 ## Choosing zones to be cleaned
+
+As you can see, the [`vacuum_workday_sequence.yaml`](https://github.com/oncleben31/home-assistant-config/blob/master/config/scripts/routines/vacuum_workday_sequence.yaml) is iterating on all the possible zones. The selection of the zone to be cleaned during the next launch is done by managing the `input_boolean` linked to each zone.
+
+I have an automation [`init_vacuum_booleans_daily.yaml`](https://github.com/oncleben31/home-assistant-config/blob/master/config/automations/routines/init_vacuum_booleans_daily.yaml) which is reseting all mandatory zones (kitchen, living_room in safe mode, entrance and coordidor) at midnight.
+
+If I need to update the zone to be cleanded before the launch, I use a specific lovelace UI or one Xiaomi wireless dual wall switch (TO BE COMPLETED TIPS) to toggle the `input_boolean` states.
 
 ## Reporting
 
