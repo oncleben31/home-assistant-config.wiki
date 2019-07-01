@@ -1,6 +1,6 @@
 # Context and objectives
-
 I have a Xiaomi Roborock S50 cleaning my big single storey house. My objective is to let the vacuum clean the maximum of rooms when we are not at home. But it's not so easy due to the configuration of the house and existing obstacles:
+
 * Curtains (on the floor)
 * Furniture blocking access
 * Room doors closed
@@ -12,6 +12,7 @@ I have a Xiaomi Roborock S50 cleaning my big single storey house. My objective i
 I've tried to launch a simple cleaning and let _Rocky_ (yes my vacuum is called _Rocky_) clean the whole house, but it's not efficient and regularly the vacuum is trapped somewhere. So I need to put some automation to make it work as the family expect.
 
 **The way I've designed it**:
+
 * Clean the house every workday starting at 10h00. I currently don't use presence detection to trigger the automation.
 * No automatic cleaning during holidays or week-ends.
 * Define mandatory zones (done everyday) and optional zones to be cleaned on demand.
@@ -20,7 +21,9 @@ I've tried to launch a simple cleaning and let _Rocky_ (yes my vacuum is called 
 * Need notification at the end of the routine for monitoring and to remind me to clean the dust bin.
 
 # Hardware, integrations and entities
+
 ## Hardware
+
 My vacuum robot is a Xiaomi Roborock S50 with latest firmware and registered in the Xiaomi Home app on the European server. So all is standard here. I had to hack the robot due to the patterns of the living room carpet (see below)
 
 ![carpet with black patterns](https://res.ikeaddict.com/products/4/40227902/0146815_PE305810_S3-250x250.jpg)
@@ -30,6 +33,7 @@ The vacuum try to avoid the black zone considering them as void. No way to deact
 In consequence, I can't use the cliff sensors to avoid my vacuum falling in the underground access stairs when someone left the door open. I will in a near future add a vacuum barrier or/and Xiaomi zigbee door sensor to secure _Rocky_.
 
 ## Integrations, platforms, entities and configurations
+
 * The [Xiaomi Vacuum](https://www.home-assistant.io/components/vacuum.xiaomi_miio/) platform is used to manage the vacuum (configured in [vacuum.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/integrations/vacuum.yaml)).
 * The [workday binary sensor](https://www.home-assistant.io/components/workday/)  platform is used to decide if it's a working day or a day off (configured in [workday.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/entities/binary_sensors/workday.yaml)).
 * The [Telegram](https://www.home-assistant.io/components/telegram/) integration is used to send report at the end of the daily cleaning and send a reminder to clean the dust bin in the evening (configured in [integrations/telegram.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/integrations/telegram_bot.yaml) and [entities/notify/telegram.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/entities/notify/telegram.yaml)).
@@ -42,7 +46,9 @@ In consequence, I can't use the cliff sensors to avoid my vacuum falling in the 
   * script for [constructing the map](https://github.com/oncleben31/home-assistant-config/blob/master/config/scritps/house/vacuum_map_construct.yaml)
 
 # Automation
-## Launching and stopping the daily cleaning sequence 
+
+## Launching and stopping the daily cleaning sequence
+
 I can launch manually the daily cleaning sequence with the script `vacuum_workday_sequence` but as it is a routine, I've an automation ([launch_vacuum_each_workday.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/automations/routines/launch_vacuum_each_workday.yaml)) to launch the sequence every workday (it's mean `binary_sensor.workday_sensor` is `on`) at 10:00 if the house in not in `holidays` mode.
 
 Currently I don't use presence detection as I didn't invest sufficient time to have a reliable system to be sure people are home or not.
@@ -61,6 +67,7 @@ To avoid repeating too much code I have a bloc with the following template for e
       repetition: 2
   - wait_template: "{{ is_state('script.launch_daily_vacuum_in_room', 'off') }}"
 ```
+
 As you can see I use the script `launch_daily_vacuum_in_room` to package all the actions to be done each time the vacuum starts a zone cleaning. It takes parameters to select the script to be used with the cleaning instructions, the boolean to check if the zone have to be clean today, and the name of the zone (the name is used in logbook dedicated entries). This script is shown below.
 
 ### The daily cleaning script for one zone
@@ -126,8 +133,7 @@ sequence:
       entity_id: input_boolean.vacuum_need_to_be_emptied
 ```
 
-
-## Choosing zones to be cleaned 
+## Choosing zones to be cleaned
 
 ## Reporting
 
@@ -138,17 +144,17 @@ To be honest I'm not yet satisfied with the error monitoring and reporting. The 
 Current implementation used the automation in [`vacuum_notify_error.yaml`](https://github.com/oncleben31/home-assistant-config/blob/master/config/automations/house/vacuum_notify_error.yaml)
 
 # Bonus, Tips & Tricks
+
  I use IFTTT to let familly member to launch, stop or resume the daily cleaning if needed. [TO BE DEVELOPPED]
 
  Tips for zone when room doors can be closed.
-
-
 
 Classical errors: string / coordinate order. Vacuum stuck behind a door. Logbook.
 
 How to find coordinates.
 
 # To do
- * Manage when vacuum return to base when battery is too low
- * test way to increase state update rate
- * Improve UI
+
+* Manage when vacuum return to base when battery is too low
+* test way to increase state update rate
+* Improve UI
