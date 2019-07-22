@@ -149,7 +149,8 @@ If I need to update the zone to be cleanded before the launch, I use a specific 
 
 ### Simple UI for kids through Xiaomi wireless dual wall switch
 
-![Xiaomi wireless dual wall switch](/images/double-switch-xiaomi.1PNG-667x405.png)
+[[/images/double-switch-xiaomi.1PNG-667x405.png|alt=Xiaomi wireless dual wall switch]]
+
 To ensure usage by the kids, I add this switch to let them the request of their room cleaning.
 Kids check if there is no obstacle in their room, ensure the door is open and click the switch to request the corresponding zone for next routine cleaning. My Google home will then speak to acknoledge the request.
 
@@ -160,7 +161,7 @@ The automation to manage the interactions with the switch and the TTS through Go
 
 I add to my lovelace UI some buttons to manage the selection of the zones and the manual launch of the routine.
 
-![UI screenshot](/images/Screenshot_20190722-092204.png)
+[[/images/Screenshot_20190722-092204.png|alt=UI screenshot]]
 
 You can search my [export of lovelace setup](https://github.com/oncleben31/home-assistant-config/blob/master/config/export-lovelace.yaml) to see how it is done.
 
