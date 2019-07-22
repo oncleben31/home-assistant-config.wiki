@@ -45,6 +45,7 @@ In consequence, I can't use the cliff sensors to avoid my vacuum falling in the 
   * scripts for [piloting the daily routines](https://github.com/oncleben31/home-assistant-config/tree/master/config/scripts/routines)
   * scripts for launching each zone cleaning (`launch_vacuum_*.yaml` in [`house`](https://github.com/oncleben31/home-assistant-config/tree/master/config/scripts/house) and [`areas`](https://github.com/oncleben31/home-assistant-config/tree/master/config/scripts/areas) folders)
   * script for [constructing the map](https://github.com/oncleben31/home-assistant-config/blob/master/config/scripts/house/vacuum_map_construct.yaml)
+  * script for [stopping the cleaning](https://github.com/oncleben31/home-assistant-config/blob/master/config/scripts/routines/stop_vacuum_workday_sequence.yaml)
 
 # Automation
 
@@ -93,6 +94,7 @@ sequence:
   - service: input_boolean.turn_off
     data_template:
       entity_id: "{{ room_bool }}"
+  # Add a message in logbook
   - service: logbook.log
     data_template:
       name: Rocky
@@ -134,13 +136,27 @@ sequence:
       entity_id: input_boolean.vacuum_need_to_be_emptied
 ```
 
+There are default values for script parameters to be able to use this script directly.
+
 ## Choosing zones to be cleaned
 
 As you can see, the [`vacuum_workday_sequence.yaml`](https://github.com/oncleben31/home-assistant-config/blob/master/config/scripts/routines/vacuum_workday_sequence.yaml) is iterating on all the possible zones. The selection of the zone to be cleaned during the next launch is done by managing the `input_boolean` linked to each zone.
 
 I have an automation [`init_vacuum_booleans_daily.yaml`](https://github.com/oncleben31/home-assistant-config/blob/master/config/automations/routines/init_vacuum_booleans_daily.yaml) which is reseting all mandatory zones (kitchen, living_room in safe mode, entrance and coordidor) at midnight.
 
-If I need to update the zone to be cleanded before the launch, I use a specific lovelace UI or one Xiaomi wireless dual wall switch (TO BE COMPLETED TIPS) to toggle the `input_boolean` states.
+If I need to update the zone to be cleanded before the launch, I use a specific lovelace UI or one Xiaomi wireless dual wall switch to toggle the `input_boolean` states.
+
+### Simple UI for kids thru Xiaomi wireless dual wall switch
+
+TBD
+
+### lovelace UI
+
+TBD
+
+### Vocal command thru Google Assistant and IFTTT
+
+TBD & add IFTT in integration list
 
 ## Reporting
 
@@ -164,4 +180,3 @@ How to find coordinates.
 
 * Manage when vacuum return to base when battery is too low
 * test way to increase state update rate
-* Improve UI
