@@ -167,7 +167,7 @@ You can search my [export of lovelace setup](https://github.com/oncleben31/home-
 
 ### Vocal command through Google Assistant and IFTTT
 
-TBD & add IFTT in integration list
+TO BE COMPLETED & add IFTT in integration list
 
 ## Reporting
 
@@ -179,9 +179,7 @@ Current implementation used the automation in [`vacuum_notify_error.yaml`](https
 
 # Bonus, Tips & Tricks
 
- I use IFTTT to let familly member to launch, stop or resume the daily cleaning if needed. [TO BE DEVELOPPED]
-
- Tips for zone when room doors can be closed.
+Tips for zone when room doors can be closed.
 
 Classical errors: string / coordinate order. Vacuum stuck behind a door. Logbook.
 
