@@ -41,6 +41,7 @@ In consequence, I can't use the cliff sensors to avoid my vacuum falling in the 
 * Some [input_boolean](https://www.home-assistant.io/components/input_boolean/) entities are used for every zones managed by _Rocky_ (configured in `vacuum_can_clean_*.yaml` in [input_booleans folder](https://github.com/oncleben31/home-assistant-config/tree/master/config/entities/input_booleans)). The optional zones can be set by switching on the related toggle in my Lovelace GUI.
 * One [input_select](https://www.home-assistant.io/components/input_select/) entity is used to set a `holidays mode` for the house (configured in [house_mode.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/entities/input_selects/house_mode.yaml)). If activated, the vacuum won't start automatically at 10:00.
 * I use the [Variable custom integration](https://github.com/rogro82/hass-variables) to count zone, surface and duration of the daily cleaning (configured in [`variable.yaml`](https://github.com/oncleben31/home-assistant-config/blob/master/config/integrations/variable.yaml) and the files `nb_cleaning_*` in folder [`entities/variables`](https://github.com/oncleben31/home-assistant-config/tree/master/config/entities/variables)). Used in the repport send by Telegram.
+* I use [Google TTS engine](https://www.home-assistant.io/components/tts.google/) on my Google Home to acknoledge zone request done by kids (configured in [`google.yaml`](https://github.com/oncleben31/home-assistant-config/blob/master/config/entities/tts/google.yaml))
 * A lot of scripts:
   * scripts for [piloting the daily routines](https://github.com/oncleben31/home-assistant-config/tree/master/config/scripts/routines)
   * scripts for launching each zone cleaning (`launch_vacuum_*.yaml` in [`house`](https://github.com/oncleben31/home-assistant-config/tree/master/config/scripts/house) and [`areas`](https://github.com/oncleben31/home-assistant-config/tree/master/config/scripts/areas) folders)
@@ -146,15 +147,24 @@ I have an automation [`init_vacuum_booleans_daily.yaml`](https://github.com/oncl
 
 If I need to update the zone to be cleanded before the launch, I use a specific lovelace UI or one Xiaomi wireless dual wall switch to toggle the `input_boolean` states.
 
-### Simple UI for kids thru Xiaomi wireless dual wall switch
+### Simple UI for kids through Xiaomi wireless dual wall switch
 
-TBD
+![Xiaomi wireless dual wall switch](/images/double-switch-xiaomi.1PNG-667x405.png)
+To ensure usage by the kids, I add this switch to let them the request of their room cleaning.
+Kids check if there is no obstacle in their room, ensure the door is open and click the switch to request the corresponding zone for next routine cleaning. My Google home will then speak to acknoledge the request.
 
-### lovelace UI
+The automation to manage the interactions with the switch and the TTS through Google Home is done in
+[`vacuum_request_kids_cleaning.yaml`](https://github.com/oncleben31/home-assistant-config/blob/master/config/automations/house/vacuum_request_kids_cleaning.yaml)]
 
-TBD
+### Lovelace UI
 
-### Vocal command thru Google Assistant and IFTTT
+I add to my lovelace UI some buttons to manage the selection of the zones and the manual launch of the routine.
+
+![UI screenshot](/images/Screenshot_20190722-092204.png)
+
+You can search my [export of lovelace setup](https://github.com/oncleben31/home-assistant-config/blob/master/config/export-lovelace.yaml) to see how it is done.
+
+### Vocal command through Google Assistant and IFTTT
 
 TBD & add IFTT in integration list
 
@@ -175,6 +185,8 @@ Current implementation used the automation in [`vacuum_notify_error.yaml`](https
 Classical errors: string / coordinate order. Vacuum stuck behind a door. Logbook.
 
 How to find coordinates.
+
+How to stop the routine.
 
 # To do
 
