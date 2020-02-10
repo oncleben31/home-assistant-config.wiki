@@ -19,7 +19,10 @@ I've tried to launch a simple cleaning and let _Rocky_ (yes my vacuum is called 
 * Define mandatory zones (done everyday) and optional zones to be cleaned on demand.
 * Mandatory zones should be safe for _Rocky_ if we forget to check for potential obstacles before leaving the house.
 * If daily cleaning is interrupted by users, it should be resumed avoiding zones already cleaned.
+* Battery consumption is optimised to avoid reaching 20% trigger that will make the robot wait to charge up to 80% before resuming the task in progress.
 * Need notification at the end of the routine for monitoring and to remind me to clean the dust bin.
+
+Recently, some Home Assistant users have shared how to have a map in your lovelace and select the zones you want to clean by clicking some room on draw rectangles. It's very nice, but for me be the best integration/automation is the one you forget. My approach is really design to be a routine and let it work without thinking about it.
 
 # Hardware, integrations and entities
 
@@ -67,11 +70,12 @@ To avoid repeating too much code I have a bloc with the following template for e
       room_script: script.launch_vacuum_in_kitchen
       room_bool: input_boolean.vacuum_can_clean_the_kitchen
       room_name: "kitchen"
+      room_battery_needed: 13
       repetition: 2
   - wait_template: "{{ is_state('script.launch_daily_vacuum_in_room', 'off') }}"
 ```
 
-As you can see I use the script `launch_daily_vacuum_in_room` to package all the actions to be done each time the vacuum starts a zone cleaning. It takes parameters to select the script to be used with the cleaning instructions, the boolean to check if the zone have to be clean today, and the name of the zone (the name is used in logbook dedicated entries). This script is shown below.
+As you can see I use the script `launch_daily_vacuum_in_room` to package all the actions to be done each time the vacuum starts a zone cleaning. It takes parameters to select the script to be used with the cleaning instructions, the boolean to check if the zone have to be clean today,  the name of the zone (the name is used in logbook dedicated entries) and an estimation of the battery needed to do the cleaning (in %). This script is shown below.
 
 ### The daily cleaning script for one zone
 
@@ -81,20 +85,31 @@ sequence:
   # Test if boolean is 'on' (not yet done today)
   - condition: template
     value_template: "{{ is_state(room_bool, 'on') }}"
+
+  # Test if rocky have enough battery before launching the cleaning.
+  # To avoid cleaning stopeed and waiting vacuum charge from 20% to 80% before resuming
+  - wait_template: "{{ states('sensor.vacuum_battery')| float - room_battery_needed | default(0) > 20 }}"
+
   # Launch the cleaning
   - service: script.turn_on
     data_template:
       entity_id: "{{ room_script }}"
       variables:
         repetition: "{{ repetition }}"
-  # Wait at least 30 seconds before testing if finished
-  - delay: "00:00:30"
+
+  # Test if cleaning have started
+  # Warning if battery reach low trigger (20%) the vacuum will return to dock for
+  # charging to 80%. Currently no way to catch that.
+  - wait_template: "{{ is_state('vacuum.rocky', 'docked') != True}}"
+
   # Test if finished
   - wait_template: "{{ is_state('vacuum.rocky', 'docked') }}"
+
   # Change the value of the boolean to make it done
   - service: input_boolean.turn_off
     data_template:
       entity_id: "{{ room_bool }}"
+
   # Add a message in logbook
   - service: logbook.log
     data_template:
@@ -104,7 +119,13 @@ sequence:
       domain: vacuum
 ```
 
-The script `launch_daily_vacuum_in_room` starts by testing if the boolean corresponding to the zone is `on`, then call the script with the cleaning instructions (see example below) and wait for _Rocky_ to return to the dock. When docked, the cleaning is completed so the boolean is set to `off` and an entry is added in the logbook.
+The script `launch_daily_vacuum_in_room` do different things:
+
+* First test if the boolean corresponding to the zone is `on`.
+* Then check if there is enough battery available to avoid reaching the 20% trigger. If not the vacuum charge on the docking station to have sufficient battery.
+* Call the script with the cleaning instructions (see example below).
+* Check _Rocky_ as really start the cleaning by leaving the docking station.
+* Wait for _Rocky_ to return to the dock. When docked, the cleaning is completed so the boolean is set to `off` and an entry is added in the logbook.
 
 ### Example of cleaning instruction script for a zone
 
@@ -116,7 +137,7 @@ sequence:
   - service: vacuum.set_fan_speed
     data:
       entity_id: vacuum.rocky
-      fan_speed: balanced
+      fan_speed: Standard
   - service: xiaomi_miio.vacuum_clean_zone
     data_template:
       entity_id: vacuum.rocky
@@ -151,15 +172,15 @@ If I need to update the zone to be cleanded before the launch, I use a specific 
 
 [[/images/double-switch-xiaomi.1PNG-667x405.png|alt=Xiaomi wireless dual wall switch]]
 
-To ensure usage by the kids, I add this switch to let them the request of their room cleaning.
-Kids check if there is no obstacle in their room, ensure the door is open and click the switch to request the corresponding zone for next routine cleaning. My Google home will then speak to acknoledge the request.
+To ensure usage by the kids, I add this switch to let them the request their room cleaning.
+Kids check if there is no obstacle in their room, ensure the door is open and click the switch to request the corresponding zone for next routine cleaning. My Google home will then speak to acknoledge the request. The kids found it funy so they are motivated to ask _Rocky_ regularly to clean their room before going to school.
 
 The automation to manage the interactions with the switch and the TTS through Google Home is done in
 [`vacuum_request_kids_cleaning.yaml`](https://github.com/oncleben31/home-assistant-config/blob/master/config/automations/house/vacuum_request_kids_cleaning.yaml)]
 
 ### Lovelace UI
 
-I add to my lovelace UI some buttons to manage the selection of the zones and the manual launch of the routine.
+I add to my lovelace UI some buttons to manage the selection of the zones and the manual launch of the routine. With different action I can launch, pause or stop the routine to ask the vacuum to return on docking station.
 
 [[/images/Screenshot_20190722-092204.png|alt=UI screenshot]]
 
@@ -173,11 +194,22 @@ TO BE COMPLETED & add IFTT in integration list
 
 ## Error notification
 
-To be honest I'm not yet satisfied with the error monitoring and reporting. The Xiaomi phone application is spamming me too much for each standard completion of zone. So I remove the notification. I've implemented automation for error monitoring by Home Assistant but it seems some error status are not visible thru the standard Xiaomi RoboRock API. So sometimes I find my vacuum stuck some where at the end of the day without any alert. This topic need to be  improved in the future.
+To be honest I'm not yet satisfied with the error monitoring and reporting. The Xiaomi phone application is spamming me too much for each standard completion of zone. So I remove the notification. I've implemented automation for error monitoring by Home Assistant but it seems some error status are not visible thru the standard Xiaomi RoboRock API. So sometimes I find my vacuum stuck somewhere at the end of the day without any alert. This topic need to be  improved in the future. I'm open to any idea.
 
 Current implementation used the automation in [`vacuum_notify_error.yaml`](https://github.com/oncleben31/home-assistant-config/blob/master/config/automations/house/vacuum_notify_error.yaml)
 
-# Bonus, Tips & Tricks
+## Cleaning summary
+
+After each routine, I receive on Telegram a message with the number of rooms cleaned, the corresponding surface and the total time to achieve all the tasks.
+You can find how it is done by going to the end of [vacuum_workday_sequence.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/scripts/routines/vacuum_workday_sequence.yaml).
+
+# Reminder to empty the dust bin
+
+Everyday at 8:00 PM, if _Rocky_ has clean a room within the day, I receive a notification on Telegram to remind me to empty the dust bin.
+I have 3 buttons to acknoledge, to snooze or to postponned to ahve a reminder tomorrow.
+[[/images/Empty-dust-bin.png|alt=Dust bin reminder screenshot]]
+
+# Bonus, Tips & Tricks (list of ideas to be developped in the future)
 
 Tips for zone when room doors can be closed.
 
@@ -187,7 +219,8 @@ How to find coordinates.
 
 How to stop the routine.
 
+Script to refresh the map
+
 # To do
 
-* Manage when vacuum return to base when battery is too low
 * test way to increase state update rate
