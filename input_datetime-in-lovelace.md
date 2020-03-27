@@ -18,14 +18,14 @@ the input_datetime to have a readable date/time information. I was not very
 found of this because you have to create a new entity in the back-end to
 workaround a front end issue.
 
-So I've investigate of what could be done on Lovelace side. My solution is based
+I've investigated what could be done on Lovelace side. My solution is based
 on the plug-in [lovelace-template-entity-row](https://github.com/thomasloven/lovelace-template-entity-row)
 by @thomasloven. It allows to display whatever you want in an entities card row
-unsing Jinja syntax.
+using Jinja syntax.
 
 [[/images/input_datetime-lovelace-improvement.png|alt=Improved lovelace input_dateime]]
 
-So I use the templating language to create a sort of fake entity showing me if
+I use the templating language to create a sort of fake entity showing me if
 I should do something compare to the age of the date.
 
 ```yaml
@@ -43,6 +43,9 @@ entities:
       86400 * 365 * 3 %}A prévoir{% else %}OK{% endif %}
     type: 'custom:template-entity-row'
 ```
+
+By adding the `entity` parameter, I can modify the date just by clicking the fake
+entity. It open the more-info window of the orginal `input_datetime` entity.
 
 In bonus I have a readable and human understanding age of my date in the secondary
 information. The template code is complicated but it's the only way to make it works.
