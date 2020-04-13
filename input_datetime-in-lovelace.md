@@ -11,7 +11,8 @@ Lovelace allows an easy way to update the date or time, but the readability is r
 
 # Sharing my workaround
 
-I've made some investigations to find my options.
+I've made some investigations to find my options. I didn't find any solution with
+native features in Lovelace or Home Assistant core.
 
 One way could be to use the template sensor to get the `timestamp` attibute of
 the input_datetime to have a readable date/time information. I was not very
