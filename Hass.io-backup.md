@@ -55,7 +55,7 @@ Host nas
   Hostname NAS_IP
 ```
 
-The shell script is launched every monday at 3:00AM by the following Home Assistant automation ([backup_config.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/automations/system/backup_config.yaml)):
+The shell script is launched every monday at 3:00AM by the following Home Assistant automation ([backup_config.yaml](https://github.com/oncleben31/home-assistant-config/blob/master/config/automations/system/backup_config.yaml.disable)):
 
 ```yaml
 ---
